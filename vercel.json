@@ -1,6 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*-wiuzzmie\\.vercel\\.app"
+        }
+      ],
+      "destination": "/nhz-portfolio/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/nhz-invitation/",
