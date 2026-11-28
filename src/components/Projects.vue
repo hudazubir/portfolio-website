@@ -74,7 +74,7 @@ const projects = [
   {
     title: 'Quote Generator',
     description: 'A quote generator with category filters, favorites, and quote submission.',
-    image: '/projects/quote-generator.jpg',
+    image: `${import.meta.env.BASE_URL}projects/quote-generator.jpg`,
     demo: 'https://quote-generator-rouge-xi.vercel.app',
     repo: '',
     tags: ['Vue.js', 'Tailwind'],
@@ -83,7 +83,7 @@ const projects = [
   {
     title: 'Music Player Interface',
     description: 'A responsive music player interface with category filters, liked songs, and mobile-first design.',
-    image: '/projects/music-player.jpg',
+    image: `${import.meta.env.BASE_URL}projects/music-player.jpg`,
     demo: 'https://music-player-sable-nine.vercel.app/',
     repo: '',
     tags: ['Vue.js', 'Tailwind'],
@@ -92,7 +92,7 @@ const projects = [
   {
     title: 'Analytics Dashboard',
     description: 'A responsive analytics dashboard built to visualize key business metrics with interactive charts.',
-    image: '/projects/analytics-dashboard.jpg',
+    image: `${import.meta.env.BASE_URL}projects/analytics-dashboard.jpg`,
     demo: 'https://analytics-dashboard-delta-ebon.vercel.app/',
     repo: '',
     tags: ['Vue.js', 'Tailwind'],

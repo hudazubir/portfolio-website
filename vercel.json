@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/nhz-invitation/:path*",
+      "destination": "https://walimatulurus.vercel.app/nhz-invitation/:path*"
+    }
+  ]
+}
