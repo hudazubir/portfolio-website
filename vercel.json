@@ -3,6 +3,10 @@
   "trailingSlash": true,
   "rewrites": [
     {
+      "source": "/nhz-invitation/",
+      "destination": "https://walimatulurus-xi.vercel.app/nhz-invitation/index.html"
+    },
+    {
       "source": "/nhz-invitation/:path*",
       "destination": "https://walimatulurus-xi.vercel.app/nhz-invitation/:path*"
     }
