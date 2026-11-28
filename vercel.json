@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/nhz-invitation/:path*",
-      "destination": "https://walimatulurus.vercel.app/nhz-invitation/:path*"
+      "destination": "https://walimatulurus-xi.vercel.app/nhz-invitation/:path*"
     }
   ]
 }
