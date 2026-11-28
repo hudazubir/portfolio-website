@@ -46,7 +46,8 @@
         </button>
 
         <!-- Resume download -->
-        <a :href="resumeUrl" 
+        <a v-if="resumeReady"
+           :href="resumeUrl"
            download
            class="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-gray-900 text-white dark:bg-white dark:text-gray-900 hover:bg-emerald-500 dark:hover:bg-emerald-500 dark:hover:text-white transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -109,7 +110,7 @@
             {{ link.label }}
           </a>
         </li>
-        <li class="pt-1">
+        <li v-if="resumeReady" class="pt-1">
           <a :href="resumeUrl" 
              download
              @click="isOpen = false"
@@ -129,6 +130,10 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+
+// Resume belum siap: butang disembunyikan.
+// Bila resume dah lengkap: (1) letak PDF di public/resume.pdf, (2) tukar ke true.
+const resumeReady = false
 
 // Ikut path portfolio (contoh /nhz-portfolio/resume.pdf)
 const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`

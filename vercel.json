@@ -7,7 +7,7 @@
       "has": [
         {
           "type": "host",
-          "value": ".*-wiuzzmie\\.vercel\\.app"
+          "value": "(.*-wiuzzmie|portfolio-website-omega-three-11)\\.vercel\\.app"
         }
       ],
       "destination": "https://www.hudazubir.com/nhz-portfolio/",
