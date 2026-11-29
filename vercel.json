@@ -25,9 +25,14 @@
       "permanent": false
     },
     {
-      "source": "/nhz-portfolio/:path*",
+      "source": "/nhz-portfolio/",
       "destination": "https://portfolio.hudazubir.com/",
-      "permanent": true
+      "permanent": false
+    },
+    {
+      "source": "/nhz-portfolio/:path*/",
+      "destination": "https://portfolio.hudazubir.com/",
+      "permanent": false
     }
   ],
   "rewrites": [
