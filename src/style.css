@@ -25,6 +25,78 @@ body {
   transform: none;
 }
 
+/* Project cards: tilt up from below in 3D, de-blur */
+.reveal.reveal-3d {
+  transform: perspective(1200px) translateY(48px) rotateX(14deg) scale(0.96);
+  transform-origin: 50% 100%;
+  filter: blur(6px);
+  transition: opacity 0.8s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease-out;
+}
+.reveal.reveal-3d.is-visible {
+  transform: none;
+  filter: none;
+}
+
+/* Screenshot wipes open top→bottom once the card is revealed */
+.reveal .img-wipe {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--rd, 0ms) + 250ms);
+}
+.reveal.is-visible .img-wipe { clip-path: inset(0); }
+
+/* Rotating gradient border around project cards (hover) */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle { to { --angle: 360deg; } }
+.card-border {
+  background: rgb(51 65 85 / 0.5); /* resting border colour (slate-700/50) */
+  position: relative;
+}
+.card-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--c1), var(--c2), transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: spin-angle 3s linear infinite;
+  pointer-events: none;
+  z-index: 30;
+}
+.project-card:hover .card-border::before { opacity: 1; }
+
+/* Navbar drops in on load; mobile menu items slide in one by one */
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-24px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+.nav-enter { animation: nav-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+.menu-item { animation: menu-item-in 0.35s ease-out both; }
+
+/* Animated gradient text */
+@keyframes shimmer { to { background-position: 200% center; } }
+.text-shimmer {
+  background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #06b6d4, #10b981);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
 /* Typing cursor in Hero */
 @keyframes blink {
   50% { opacity: 0; }
@@ -33,7 +105,75 @@ body {
   animation: blink 1s step-end infinite;
 }
 
+/* ---------- Hero entrance ---------- */
+/* Staggered rise: set the delay per element with style="--d: 200ms" */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.anim-rise {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Underline under the name draws itself in (path uses pathLength="1") */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.anim-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s ease-out 0.9s forwards;
+}
+
+/* Gentle floating (badge) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.anim-float { animation: float 4.5s ease-in-out infinite; }
+
+/* Slow background blob drift */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.08); }
+  66%      { transform: translate(-30px, 20px) scale(0.95); }
+}
+.anim-drift { animation: drift 20s ease-in-out infinite; }
+
+/* ---------- Micro-interactions ---------- */
+/* Light sweep across a button on hover */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* Icon wiggle when its card is hovered */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-14deg) scale(1.1); }
+  75%      { transform: rotate(14deg) scale(1.1); }
+}
+.group:hover .anim-wiggle { animation: wiggle 0.5s ease-in-out; }
+
+/* Project card cursor spotlight (position set by v-tilt) */
+.spotlight {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.10), transparent 45%);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .typing-cursor, .animate-fade-in { animation: none; }
+  .reveal, .reveal.reveal-3d { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal .img-wipe { clip-path: none; transition: none; }
+  .text-shimmer, .card-border::before, .nav-enter, .menu-item { animation: none; }
+  .typing-cursor, .animate-fade-in,
+  .anim-float, .anim-drift, .group:hover .anim-wiggle { animation: none; }
+  .anim-rise { opacity: 1; animation: none; }
+  .anim-draw { stroke-dashoffset: 0; animation: none; }
+  .btn-shine::after { display: none; }
 }

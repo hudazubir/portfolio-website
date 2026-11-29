@@ -3,51 +3,52 @@
 
     <!-- Soft background glow + dotted grid -->
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute -top-24 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-emerald-200/40 dark:bg-emerald-500/10 blur-3xl"></div>
-      <div class="absolute bottom-[-20%] left-[-10%] w-[28rem] h-[28rem] rounded-full bg-cyan-100/50 dark:bg-cyan-500/5 blur-3xl"></div>
+      <div class="anim-drift absolute -top-24 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-emerald-200/40 dark:bg-emerald-500/10 blur-3xl"></div>
+      <div class="anim-drift absolute bottom-[-20%] left-[-10%] w-[28rem] h-[28rem] rounded-full bg-cyan-100/50 dark:bg-cyan-500/5 blur-3xl" style="animation-delay: -8s; animation-duration: 26s;"></div>
       <div class="absolute inset-0 opacity-[0.35] dark:opacity-[0.15] [background-image:radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]"></div>
     </div>
 
     <div class="relative z-10 max-w-6xl w-full mx-auto grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-14 items-center">
       <!-- Left: intro + about -->
-      <div class="animate-fade-in text-center lg:text-left">
-        <span class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-1.5 rounded-full mb-6 border border-emerald-100 dark:border-emerald-900">
+      <div class="text-center lg:text-left">
+        <span class="anim-rise inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-1.5 rounded-full mb-6 border border-emerald-100 dark:border-emerald-900">
           <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
           Available for opportunities
         </span>
 
         <h1 class="text-5xl sm:text-6xl font-bold text-gray-900 dark:text-white tracking-tight mb-5 leading-[1.1]">
-          Hi, I'm <br />
-          <span class="relative inline-block">
+          <span class="anim-rise inline-block" style="--d: 120ms">Hi, I'm</span> <br />
+          <span class="anim-rise relative inline-block" style="--d: 260ms">
             Nurhudazubir
             <svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,5 Q50,0 100,5 T200,5" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path class="anim-draw" pathLength="1" d="M0,5 Q50,0 100,5 T200,5" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
             </svg>
           </span>
         </h1>
 
-        <p class="text-2xl sm:text-3xl font-semibold mb-5 h-10" aria-live="polite">
+        <p class="anim-rise text-2xl sm:text-3xl font-semibold mb-5 h-10" style="--d: 420ms" aria-live="polite">
           <span class="text-emerald-500">{{ typed }}</span><span class="typing-cursor text-emerald-500 font-light" aria-hidden="true">|</span>
         </p>
 
         <!-- About -->
-        <p class="text-base sm:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 mb-6 leading-relaxed">
+        <p class="anim-rise text-base sm:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 mb-6 leading-relaxed" style="--d: 540ms">
           I'm a software developer who's chosen to focus on front-end — building clean,
           responsive interfaces that actually feel good to use. Right now I'm diving deeper
           into the front-end world, especially exploring how AI can make the development
           process faster and smarter.
         </p>
 
-        <!-- Skills as chips (mobile/tablet; desktop shows them in the code card) -->
-        <div class="lg:hidden flex flex-wrap justify-center gap-2 mb-8 max-w-md mx-auto">
-          <span v-for="skill in allSkills" :key="skill"
-                class="px-3 py-1 rounded-full text-xs font-medium text-gray-700 dark:text-gray-300 bg-white/70 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+        <!-- Skills as chips -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8 max-w-md lg:max-w-xl mx-auto lg:mx-0">
+          <span v-for="(skill, i) in allSkills" :key="skill"
+                :style="{ '--d': `${620 + i * 40}ms` }"
+                class="anim-rise px-3 py-1 rounded-full text-xs font-medium text-gray-700 dark:text-gray-300 bg-white/70 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
             {{ skill }}
           </span>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center lg:mt-2">
-          <a href="#projects" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-3.5 rounded-full text-sm font-medium hover:bg-emerald-500 dark:hover:bg-emerald-500 dark:hover:text-white transition-all hover:scale-105 shadow-lg shadow-gray-900/10 dark:shadow-black/30">
+        <div class="anim-rise flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center lg:mt-2" style="--d: 680ms">
+          <a href="#projects" class="btn-shine bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-3.5 rounded-full text-sm font-medium hover:bg-emerald-500 dark:hover:bg-emerald-500 dark:hover:text-white transition-all hover:scale-105 shadow-lg shadow-gray-900/10 dark:shadow-black/30">
             View My Work
           </a>
           <a href="#contact" class="text-gray-700 dark:text-gray-300 px-8 py-3.5 rounded-full text-sm font-medium border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">
@@ -56,44 +57,21 @@
         </div>
       </div>
 
-      <!-- Right: code card with skills (desktop only) -->
-      <div class="hidden lg:block relative animate-fade-in" style="animation-delay: 0.2s; animation-fill-mode: both;">
-        <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400/20 to-cyan-400/20 rounded-3xl blur-2xl" aria-hidden="true"></div>
-        <div class="relative rounded-2xl bg-slate-900 border border-slate-700/60 shadow-2xl shadow-gray-900/20 overflow-hidden rotate-1 hover:rotate-0 transition-transform duration-500">
-          <div class="flex items-center gap-2 px-4 py-3 bg-slate-800/80 border-b border-slate-700/60">
-            <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
-            <span class="ml-3 text-xs text-slate-400 font-mono">about-me.js</span>
-          </div>
-
-          <div class="p-6 text-[13px] leading-7 font-mono text-slate-300">
-            <div><span class="text-purple-400">const</span> <span class="text-sky-300">developer</span> = {</div>
-            <div class="pl-4">
-              <div><span class="text-slate-400">name</span>: <span class="text-emerald-300">'Nurhuda Zubir'</span>,</div>
-              <div><span class="text-slate-400">role</span>: <span class="text-emerald-300">'Front-end Developer'</span>,</div>
-              <div><span class="text-slate-400">skills</span>: {</div>
-              <div class="pl-4">
-                <div v-for="group in skillGroups" :key="group.key" class="pl-4 -indent-4">
-                  <span class="text-slate-400">{{ group.key }}</span>: [<template v-for="(skill, i) in group.items" :key="skill"><span class="whitespace-nowrap"><span class="text-emerald-300">'{{ skill }}'</span>{{ i < group.items.length - 1 ? ',' : '' }}</span>{{ i < group.items.length - 1 ? ' ' : '' }}</template>],
-                </div>
-              </div>
-              <div>},</div>
-              <div><span class="text-slate-400">exploring</span>: <span class="text-emerald-300">'AI-assisted development'</span>,</div>
-              <div><span class="text-slate-400">openToWork</span>: <span class="text-amber-300">true</span>,</div>
-            </div>
-            <div>}</div>
-          </div>
-        </div>
+      <!-- Right: interactive 3D scene (desktop only; three.js never loads on mobile) -->
+      <div class="hidden lg:block relative anim-rise" style="--d: 300ms">
+        <div class="absolute inset-[12%] rounded-full bg-gradient-to-tr from-emerald-400/25 to-cyan-400/25 blur-3xl" aria-hidden="true"></div>
+        <Hero3D v-if="isDesktop" class="relative aspect-square w-full max-w-[540px] mx-auto" />
 
         <!-- Floating badge -->
-        <div class="absolute -top-8 -right-4 flex items-center gap-3 bg-white dark:bg-gray-800 rounded-2xl px-4 py-3 shadow-xl border border-gray-100 dark:border-gray-700">
+        <div class="anim-float absolute top-4 right-0 flex items-center gap-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur rounded-2xl px-4 py-3 shadow-xl border border-gray-100 dark:border-gray-700 pointer-events-none">
           <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg">⚡</span>
           <div class="text-left">
             <p class="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Building with Vue 3</p>
             <p class="text-xs text-gray-500 dark:text-gray-400">one component at a time</p>
           </div>
         </div>
+
+        <p class="absolute bottom-2 inset-x-0 text-center text-xs text-gray-400 dark:text-gray-500 pointer-events-none">Drag to rotate ↻</p>
       </div>
     </div>
   </section>
@@ -101,8 +79,15 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import Hero3D from './Hero3D.vue'
 
-// Your skills: shown in the code card (desktop) and as chips (mobile). Edit here only.
+// 3D scene only on desktop (lg = 1024px+), so phones never download three.js
+const desktopQuery = window.matchMedia('(min-width: 1024px)')
+const isDesktop = ref(desktopQuery.matches)
+const onDesktopChange = (e) => (isDesktop.value = e.matches)
+desktopQuery.addEventListener('change', onDesktopChange)
+
+// Your skills, shown as chips. Edit here only.
 const skillGroups = [
   { key: 'frontend', items: ['Vue.js', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'] },
   { key: 'backend', items: ['Node.js', 'PHP', 'MySQL', 'REST API'] },
@@ -151,5 +136,8 @@ onMounted(() => {
   timer = setTimeout(tick, 2000)
 })
 
-onUnmounted(() => clearTimeout(timer))
+onUnmounted(() => {
+  clearTimeout(timer)
+  desktopQuery.removeEventListener('change', onDesktopChange)
+})
 </script>

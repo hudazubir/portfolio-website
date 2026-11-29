@@ -10,8 +10,24 @@
           "value": "(.*-wiuzzmie|portfolio-website-omega-three-11)\\.vercel\\.app"
         }
       ],
-      "destination": "https://www.hudazubir.com/nhz-portfolio/",
+      "destination": "https://portfolio.hudazubir.com/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?hudazubir\\.com"
+        }
+      ],
+      "destination": "https://portfolio.hudazubir.com/",
+      "permanent": false
+    },
+    {
+      "source": "/nhz-portfolio/:path*",
+      "destination": "https://portfolio.hudazubir.com/",
+      "permanent": true
     }
   ],
   "rewrites": [
