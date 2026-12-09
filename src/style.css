@@ -53,8 +53,7 @@ body {
 }
 @keyframes spin-angle { to { --angle: 360deg; } }
 .card-border {
-  background: rgb(51 65 85 / 0.5); /* resting border colour (slate-700/50) */
-  position: relative;
+  position: relative; /* resting border colour comes from Tailwind classes on the element */
 }
 .card-border::before {
   content: '';

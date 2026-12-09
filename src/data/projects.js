@@ -23,6 +23,26 @@ export const projects = [
     colors: ['#14b8a6', '#6366f1'],
   },
   {
+    title: 'Front2Core',
+    description:
+      'A 12-week guided learning path from front-end developer to system-aware developer: 6 phases (APIs, databases, deployment and more) with weekly lessons, progress tracking and an interactive 3D journey map.',
+    image: 'front2core.jpg',
+    demo: 'https://front2core.hudazubir.com',
+    repo: '',
+    tags: ['React', 'Three.js'],
+    colors: ['#0f766e', '#4f46e5'],
+  },
+  {
+    title: 'Dev Daily Journey',
+    description:
+      'A daily journal for developers to log projects, tasks, lessons learned and problems solved, with streaks, a calendar, keyboard shortcuts and English/Malay. Data stays in the browser, with backup export.',
+    image: 'dev-journey.jpg',
+    demo: 'https://dev-journey.hudazubir.com',
+    repo: '',
+    tags: ['React'],
+    colors: ['#3b82f6', '#f59e0b'],
+  },
+  {
     title: 'Quote Generator',
     description: 'A quote generator with category filters, favorites, and quote submission.',
     image: 'quote-generator.jpg',
