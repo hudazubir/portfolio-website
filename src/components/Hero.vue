@@ -55,6 +55,19 @@
             Get In Touch →
           </a>
         </div>
+
+        <!-- Ko-fi support button (same link, colour and text as the official Ko-fi widget,
+             built natively because the widget's document.writeln() would wipe a Vue page).
+             Normal click opens the Ko-fi popup; Ctrl/Cmd/middle-click still opens a new tab. -->
+        <div class="anim-rise mt-5 flex justify-center lg:justify-start" style="--d: 760ms">
+          <a :href="kofiUrl" target="_blank" rel="noopener" title="Support me on ko-fi.com"
+             aria-haspopup="dialog" @click="onKofiClick"
+             class="kofi-btn group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white shadow-md shadow-[#72a4f2]/30 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#72a4f2]/40"
+             style="background-color: #72a4f2;">
+            <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="" width="22" height="15" class="kofi-cup h-[15px] w-[22px]" loading="lazy" />
+            Support me on Ko-fi
+          </a>
+        </div>
       </div>
 
       <!-- Right: interactive 3D scene (desktop only; three.js never loads on mobile) -->
@@ -74,12 +87,114 @@
         <p class="absolute bottom-2 inset-x-0 text-center text-xs text-gray-400 dark:text-gray-500 pointer-events-none">Drag to rotate ↻</p>
       </div>
     </div>
+
+    <!-- Ko-fi popup modal (official Ko-fi embed in an iframe).
+         Floating centered card on all screen sizes. -->
+    <Teleport to="body">
+      <Transition name="kofi-modal">
+        <div v-if="kofiOpen" class="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6"
+             @click.self="closeKofi">
+          <div class="absolute inset-0 bg-gray-950/50 backdrop-blur-md" aria-hidden="true" @click="closeKofi"></div>
+
+          <div role="dialog" aria-modal="true" aria-labelledby="kofi-title" aria-describedby="kofi-desc"
+               class="kofi-panel relative w-full max-w-[420px] max-h-[calc(100dvh-2rem)] flex flex-col bg-white dark:bg-gray-900 rounded-[28px] shadow-2xl shadow-black/30 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden">
+
+            <!-- Header band -->
+            <div class="kofi-hero relative shrink-0 px-6 pt-6 pb-5 sm:pt-7 sm:pb-6 text-center text-white overflow-hidden">
+              <span class="absolute -top-10 -left-8 w-32 h-32 rounded-full bg-white/15" aria-hidden="true"></span>
+              <span class="absolute -bottom-14 -right-6 w-40 h-40 rounded-full bg-white/10" aria-hidden="true"></span>
+
+              <button ref="kofiCloseBtn" type="button" @click="closeKofi" aria-label="Close"
+                      class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center bg-white/20 hover:bg-white/35 backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+
+              <div class="relative mx-auto mb-3 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-lg shadow-black/10 flex items-center justify-center rotate-[-6deg]">
+                <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="" width="36" height="24" class="kofi-cup w-9 h-6" />
+              </div>
+              <h2 id="kofi-title" class="relative text-xl font-bold tracking-tight">Buy me a coffee</h2>
+              <p id="kofi-desc" class="relative mt-1 text-sm text-white/85 max-w-[17rem] mx-auto leading-relaxed">
+                If my work helped you, a coffee keeps me building. Thank you! 💙
+              </p>
+            </div>
+
+            <!-- Ko-fi embed: the official Ko-fi iframe code, unchanged (fixed 712px height,
+                 as Ko-fi designs it). The box scrolls if the screen is shorter. -->
+            <div class="relative flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#f9f9f9]">
+              <!-- Skeleton until Ko-fi has loaded -->
+              <div v-if="!kofiLoaded" class="absolute inset-x-0 top-0 p-5 flex flex-col gap-4 animate-pulse" aria-hidden="true">
+                <div class="mx-auto w-20 h-20 rounded-full bg-gray-200"></div>
+                <div class="mx-auto h-3 w-1/2 rounded bg-gray-200"></div>
+                <div class="h-11 rounded-lg bg-gray-200"></div>
+                <div class="h-11 rounded-lg bg-gray-200"></div>
+                <div class="h-24 rounded-lg bg-gray-200"></div>
+                <div class="h-11 rounded-full bg-[#72a4f2]/30"></div>
+              </div>
+              <iframe id="kofiframe" :src="kofiEmbedUrl" style="border:none;width:100%;padding:4px;background:#f9f9f9;" height="712" title="wiuzzmie"
+                      class="block transition-opacity duration-500" :class="kofiLoaded ? 'opacity-100' : 'opacity-0'"
+                      @load="kofiLoaded = true"></iframe>
+            </div>
+
+            <!-- Footer -->
+            <div class="shrink-0 flex items-center justify-between gap-3 px-5 py-3 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                Secure payment via Ko-fi
+              </span>
+              <a :href="kofiUrl" target="_blank" rel="noopener" class="font-semibold text-[#4f86e0] hover:underline">Open in new tab ↗</a>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import Hero3D from './Hero3D.vue'
+
+// Ko-fi popup
+const kofiUrl = 'https://ko-fi.com/W3O22CVZK2'
+// Exactly the src from Ko-fi's official embed code
+const kofiEmbedUrl = 'https://ko-fi.com/wiuzzmie/?hidefeed=true&widget=true&embed=true&preview=true'
+const kofiOpen = ref(false)
+const kofiLoaded = ref(false)
+const kofiCloseBtn = ref(null)
+let kofiOpener = null
+
+// Ko-fi's embed breaks inside an iframe on phones/tablets, so there the
+// button just opens the full Ko-fi page in a new tab (popup is desktop only)
+const kofiNoPopup = window.matchMedia('(max-width: 639px), (pointer: coarse)')
+
+function onKofiClick(e) {
+  // Let Ctrl/Cmd/Shift/middle-click open Ko-fi in a new tab as usual
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+  if (kofiNoPopup.matches) return
+  e.preventDefault()
+  kofiOpener = e.currentTarget
+  kofiLoaded.value = false
+  kofiOpen.value = true
+}
+function closeKofi() {
+  kofiOpen.value = false
+}
+function onKofiKey(e) {
+  if (e.key === 'Escape') closeKofi()
+}
+
+watch(kofiOpen, async (open) => {
+  // Lock page scroll while the popup is open, return focus to the button on close
+  document.documentElement.style.overflow = open ? 'hidden' : ''
+  if (open) {
+    window.addEventListener('keydown', onKofiKey)
+    await nextTick()
+    kofiCloseBtn.value?.focus()
+  } else {
+    window.removeEventListener('keydown', onKofiKey)
+    kofiOpener?.focus()
+  }
+})
 
 // 3D scene only on desktop (lg = 1024px+), so phones never download three.js
 const desktopQuery = window.matchMedia('(min-width: 1024px)')
@@ -138,6 +253,39 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearTimeout(timer)
+  window.removeEventListener('keydown', onKofiKey)
+  document.documentElement.style.overflow = ''
   desktopQuery.removeEventListener('change', onDesktopChange)
 })
 </script>
+
+<style scoped>
+/* Ko-fi cup wiggle, same rhythm as the official widget */
+@keyframes kofi-wiggle {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  75% { transform: scale(1.12); }
+  84%, 92% { transform: rotate(-10deg) scale(1.1); }
+  88%, 96% { transform: rotate(10deg) scale(1.1); }
+}
+.kofi-cup { animation: kofi-wiggle 3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kofi-cup { animation: none; }
+}
+
+/* Ko-fi modal header gradient */
+.kofi-hero { background: linear-gradient(135deg, #72a4f2 0%, #5b8def 55%, #34d399 140%); }
+
+/* Ko-fi modal enter/leave: fade backdrop, floating card pops in */
+.kofi-modal-enter-active,
+.kofi-modal-leave-active { transition: opacity 0.3s ease; }
+.kofi-modal-enter-active .kofi-panel { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
+.kofi-modal-leave-active .kofi-panel { transition: transform 0.25s ease-in, opacity 0.2s ease-in; }
+.kofi-modal-enter-from,
+.kofi-modal-leave-to { opacity: 0; }
+.kofi-modal-enter-from .kofi-panel,
+.kofi-modal-leave-to .kofi-panel { transform: translateY(24px) scale(0.94); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .kofi-modal-enter-active .kofi-panel,
+  .kofi-modal-leave-active .kofi-panel { transition: none; }
+}
+</style>
